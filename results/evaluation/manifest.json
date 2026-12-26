@@ -1,0 +1,26 @@
+{
+  "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "raw": 1067371,
+  "sales": 1003340,
+  "returns": 17914,
+  "products": 4724,
+  "sales_tanpa_customer": 226761,
+  "seed": 42,
+  "missing": {
+    "Invoice": 0,
+    "StockCode": 0,
+    "Description": 4382,
+    "Quantity": 0,
+    "InvoiceDate": 0,
+    "Price": 0,
+    "CustomerID": 243007,
+    "Country": 0
+  },
+  "country": {
+    "United Kingdom": 981330,
+    "EIRE": 17866,
+    "Germany": 17624,
+    "France": 14330,
+    "Netherlands": 5140
+  }
+}

@@ -1,0 +1,12 @@
+,nilai
+anomali,189.0
+silhouette_negatif,51.0
+irisan,5.0
+jaccard,0.02127659574468085
+persen_negatif_ditandai,9.803921568627452
+spearman_skor_vs_silhouette,-0.110385150116772
+top_nilai_20persen_ditandai,7.2751322751322745
+jaccard_negatif_c0.01,0.0
+jaccard_negatif_c0.02,0.0
+jaccard_negatif_c0.05,0.02127659574468085
+jaccard_negatif_c0.1,0.01179245283018868
