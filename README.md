@@ -30,13 +30,13 @@ Mengelompokkan produk menurut waktu sejak terakhir terjual, jumlah faktur yang m
 
 | Tahap | Pertanyaan | Bukti |
 |---|---|---|
-| [M1](reports/M1/A17_M1.pdf) | Bagaimana kondisi datanya, dan berapa jumlah segmen awal yang tepat? | [Audit data](results/tables/audit.csv) · [Pemilihan K](experiments/hyperparameter_tuning/sweep.csv) · [Kandidat awal](experiments/candidate_models/alternatif.csv) |
-| [M2](reports/M2/A17_M2.pdf) | Apakah pembelahan biner memperbaiki pemisahan segmen? | [Perbandingan model](experiments/model_comparison/M2.csv) |
-| [M3](reports/M3/A17_M3.pdf) | Apakah fitur tambahan atau pengurangan fitur membantu? | [Lima skenario](experiments/feature_experiments/M3.csv) |
-| [M4](reports/M4/A17_M4.pdf) | Apa pengaruh keanggotaan lunak Fuzzy C-Means? | [Hasil FCM](experiments/candidate_models/M4.csv) |
-| [M5](reports/M5/A17_M5.pdf) | Produk mana yang berada di batas segmen? | [Diagnosis](results/error_analysis/diagnosis.csv) · [Per segmen](results/error_analysis/segment_performance.csv) · [Learning curve](results/evaluation/learning_curve.csv) · [Uji sensitivitas](results/evaluation/stress.csv) |
-| [M6](reports/M6/A17_M6.pdf) | Konfigurasi mana yang stabil pada lima fold? | [36 kombinasi](experiments/hyperparameter_tuning/grid.csv) · [Pemilihan akhir](experiments/hyperparameter_tuning/choice.csv) |
-| [M7](reports/M7/A17_M7.pdf) | Apakah hasil bertahan pada produk dan periode lain? | [Holdout](results/evaluation/final.csv) · [Transisi](results/tables/transition.csv) |
+| [M1](reports/M1/A17_M1.pdf) ([Word](reports/M1/A17_M1.docx)) | Bagaimana kondisi datanya, dan berapa jumlah segmen awal yang tepat? | [Audit data](results/tables/audit.csv) · [Pemilihan K](experiments/hyperparameter_tuning/sweep.csv) · [Kandidat awal](experiments/candidate_models/alternatif.csv) |
+| [M2](reports/M2/A17_M2.pdf) ([Word](reports/M2/A17_M2.docx)) | Apakah pembelahan biner memperbaiki pemisahan segmen? | [Perbandingan model](experiments/model_comparison/M2.csv) |
+| [M3](reports/M3/A17_M3.pdf) ([Word](reports/M3/A17_M3.docx)) | Apakah fitur tambahan atau pengurangan fitur membantu? | [Lima skenario](experiments/feature_experiments/M3.csv) |
+| [M4](reports/M4/A17_M4.pdf) ([Word](reports/M4/A17_M4.docx)) | Apa pengaruh keanggotaan lunak Fuzzy C-Means? | [Hasil FCM](experiments/candidate_models/M4.csv) |
+| [M5](reports/M5/A17_M5.pdf) ([Word](reports/M5/A17_M5.docx)) | Produk mana yang berada di batas segmen? | [Diagnosis](results/error_analysis/diagnosis.csv) · [Per segmen](results/error_analysis/segment_performance.csv) · [Learning curve](results/evaluation/learning_curve.csv) · [Uji sensitivitas](results/evaluation/stress.csv) |
+| [M6](reports/M6/A17_M6.pdf) ([Word](reports/M6/A17_M6.docx)) | Konfigurasi mana yang stabil pada lima fold? | [36 kombinasi](experiments/hyperparameter_tuning/grid.csv) · [Pemilihan akhir](experiments/hyperparameter_tuning/choice.csv) |
+| [M7](reports/M7/A17_M7.pdf) ([Word](reports/M7/A17_M7.docx)) | Apakah hasil bertahan pada produk dan periode lain? | [Holdout](results/evaluation/final.csv) · [Transisi](results/tables/transition.csv) |
 
 ### Membaca hasil
 
@@ -77,5 +77,5 @@ python experiments/verify.py
 - `experiments/`: skrip dan tabel hasil per tahap.
 - `results/`: grafik, tabel, evaluasi, analisis kesalahan.
 - `models/`: model akhir dan konfigurasinya.
-- `reports/`: laporan M1–M7 versi produk, laporan akhir, slide, dan arsip laporan UTS.
+- `reports/`: laporan M1–M7 versi produk (PDF dan Word), laporan akhir, slide, dan arsip laporan UTS.
 - `reproducibility/`: lingkungan, seed, konfigurasi, petunjuk.

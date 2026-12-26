@@ -212,3 +212,71 @@ panah((15, 20), (19, 20)); panah((34, 20), (38, 20))
 panah((53, 21.5), (57, 32)); panah((53, 18.5), (57, 8))
 panah((77, 32.5), (81, 32.5)); panah((77, 7.5), (81, 7.5)); panah((90.5, 26), (90.5, 14))
 done("alur")
+
+# M2 | Silhouette dan kestabilan tiap model
+KOMA3 = lambda v: f"{v:.3f}".replace(".", ",")
+MODEL2 = [("baseline", "K-Means K=3\n(baseline)"), ("acuan", "K-Means K=4\n(acuan)"), ("bisect", "Bisecting\nK-Means K=4")]
+m, q = read("M2").set_index("case"), read("M2_pairs")
+f, x = plt.subplots(1, 2, figsize=(8, 2.75), layout="constrained")
+h = x[0].bar([n for _, n in MODEL2], [m.sil[k] for k, _ in MODEL2], 0.5, color=a)
+x[0].bar_label(h, labels=[KOMA3(m.sil[k]) for k, _ in MODEL2], padding=2)
+x[0].set(ylabel="Silhouette", ylim=(0, 0.5))
+koma(x[0], 1)
+for i, (k, _) in enumerate(MODEL2):
+    v = q[q.case == k].ari
+    x[1].scatter(i + np.linspace(-0.14, 0.14, len(v)), v, s=26, color=c, alpha=0.75, linewidths=0,
+                 label="Satu pasang subsampel" if i == 0 else None)
+    x[1].plot([i - 0.25, i + 0.25], [v.mean()] * 2, color=b, lw=2.5, label="Rata-rata" if i == 0 else None)
+    x[1].text(i + 0.29, v.mean(), KOMA3(v.mean()), va="center", fontsize=9)
+x[1].axhline(0.8, ls="--", lw=1, color="#8a97a3")
+x[1].text(2.62, 0.803, "ambang 0,80", ha="right", va="bottom", fontsize=8)
+x[1].set_xticks(range(3), [n for _, n in MODEL2])
+x[1].set(ylabel="ARI antar-subsampel", ylim=(0.78, 1.03), xlim=(-0.45, 2.65))
+koma(x[1], 2)
+x[1].legend(frameon=False, fontsize=8, ncols=2, loc="upper center", bbox_to_anchor=(0.5, 1.14))
+for t in x:
+    t.tick_params(axis="x", labelsize=8.5)
+done("model_comparison")
+
+# M3 | Korelasi Spearman antarfitur
+from matplotlib.colors import LinearSegmentedColormap
+
+z = read("spearman").set_index("Unnamed: 0")
+urut = list("RFMUBTVQ")
+z = z.loc[urut, urut].to_numpy()
+f, x = plt.subplots(figsize=(6.2, 4.1), layout="constrained")
+peta = LinearSegmentedColormap.from_list("rfm", [b, "#F1F1EF", a])
+g = x.imshow(np.where(np.tri(8, k=-1), z, np.nan), cmap=peta, vmin=-1, vmax=1, aspect="auto")
+for i in range(8):
+    for j in range(i):
+        x.text(j, i, f"{round(z[i, j], 2) + 0:.2f}".replace(".", ",").replace("-", "−"), ha="center", va="center", fontsize=9,
+               color="white" if abs(z[i, j]) > 0.75 else c, fontweight="bold" if abs(z[i, j]) >= 0.8 else "normal")
+x.set_xticks(range(7), urut[:7])
+x.set_yticks(range(1, 8), urut[1:])
+x.set(xlim=(-0.5, 6.5), ylim=(7.5, 0.5))
+x.spines[["left", "bottom"]].set_visible(False)
+x.tick_params(length=0)
+w = f.colorbar(g, ax=x, shrink=0.85, label="Korelasi Spearman", ticks=[-1, -0.5, 0, 0.5, 1])
+w.outline.set_visible(False)
+w.ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",").replace("-", "−")))
+done("spearman")
+
+# M4 | Fuzzy C-Means: kasus batas dan bobot keanggotaan
+m, z = read("M4").set_index("case"), read("diagnosis")
+MODEL4 = [("hard", "K-Means"), ("soft16", "FCM\nm=1,6"), ("soft20", "FCM\nm=2,0")]
+f, x = plt.subplots(1, 2, figsize=(8, 2.75), layout="constrained", width_ratios=[1, 1.5])
+h = x[0].bar([n for _, n in MODEL4], [100 * m.neg[k] for k, _ in MODEL4], 0.5, color=a)
+x[0].bar_label(h, labels=[f"{100 * m.neg[k]:.2f}%".replace(".", ",") for k, _ in MODEL4], padding=2, fontsize=9)
+x[0].set(ylabel="Silhouette negatif (%)", ylim=(0, 3.8))
+koma(x[0], 1)
+kotak_ = np.arange(0.25, 1.0001, 0.05)
+for neg, color, label in [(False, a, "Produk lain"), (True, b, "Silhouette negatif")]:
+    v = z[z.negative == neg].confidence
+    x[1].hist(v, bins=kotak_, weights=np.full(len(v), 100 / len(v)), histtype="step", lw=2, color=color,
+              label=f"{label} (n = {len(v):,})".replace(",", "."))
+x[1].axvline(0.5, ls="--", lw=1, color="#8a97a3")
+x[1].text(0.505, 31, "batas ambigu 0,50", fontsize=8, va="top")
+x[1].set(xlabel="Bobot keanggotaan tertinggi (FCM, m=2,0)", ylabel="Persen produk", ylim=(0, 32))
+koma(x[1], 1, "x")
+x[1].legend(frameon=False, fontsize=8, loc="upper right", bbox_to_anchor=(1, 0.86))
+done("fcm")
